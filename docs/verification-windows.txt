@@ -1,0 +1,101 @@
+FireFox Air Windows verification
+Version: 162.0.2
+7-Zip: /home/cayden/.cache/firefox-air-build/7z-linux/7zz
+
+== Windows installer EXE ==
+PASS  FireFox-Air-162.0.2-win64-setup.exe exists
+      size: 103143745 bytes
+      sha256: 4b75013105af3cee724c28e8249c3921505e55b3539f9344ed7de7cdca04c383
+PASS  FireFox-Air-162.0.2-win64-setup.exe.sha256 exists
+PASS  FireFox-Air-162.0.2-win64-setup.exe.sha256 has the expected sha256sum format
+PASS  FireFox-Air-162.0.2-win64-setup.exe matches its SHA-256 sidecar
+PASS  installer is a PE executable
+PASS  installer uses the 32-bit NSIS bootstrap stub
+PASS  7-Zip extracts the NSIS installer
+PASS  installer reports as NSIS-3 Unicode
+PASS  installer contains FireFox Air.exe
+PASS  installer contains firefox.exe
+PASS  installer contains xul.dll
+PASS  installer contains application.ini
+PASS  installer contains platform.ini
+PASS  installer contains omni.ja
+PASS  installer contains browser/omni.ja
+PASS  installer contains defaults/pref/autoconfig.js
+PASS  installer contains defaults/pref/channel-prefs.js
+PASS  installer contains mozilla.cfg
+PASS  installer contains distribution/policies.json
+PASS  installer contains distribution/extensions/uBlock0@raymondhill.net.xpi
+PASS  installer omits onnxruntime.dll
+PASS  installer omits mozinference.dll
+PASS  installer omits pingsender.exe
+PASS  installer omits crashreporter.exe
+PASS  installer omits crashhelper.exe
+PASS  installer omits updater.exe
+PASS  installer omits updater.ini
+PASS  installer omits update-settings.ini
+PASS  installer omits maintenanceservice.exe
+PASS  installer omits maintenanceservice_installer.exe
+PASS  installer omits default-browser-agent.exe
+PASS  installer mozilla.cfg matches workspace config/mozilla.cfg
+PASS  installer defaults/pref/autoconfig.js matches workspace config/autoconfig.js
+PASS  installer distribution/policies.json matches workspace config/policies.json
+PASS  installer embeds the pinned signed uBlock Origin 1.78.2 XPI
+PASS  installer application.ini reports version 162.0.2
+PASS  installer platform.ini reports version 162.0.2
+PASS  installer mozilla.cfg has 128 defaultPref and 40 lockPref entries
+PASS  installer mozilla.cfg includes overridable ion.threshold=75
+PASS  installer launcher is an x86-64 PE executable/DLL
+PASS  installer firefox.exe is an x86-64 PE executable/DLL
+PASS  installer xul.dll is an x86-64 PE executable/DLL
+PASS  installer launcher embeds profile/flag handling strings
+PASS  installer includes MUI plugin payload
+PASS  installer embeds the generated uninstaller
+PASS  embedded uninstaller is a valid NSIS PE executable
+
+== Portable ZIP ==
+PASS  FireFox-Air-162.0.2-win64-portable.zip exists
+      size: 145183803 bytes
+      sha256: 68af5518affb3c317d3fae124a0b389e4df76a1aeb6d0e2a99039c978c2c1761
+PASS  FireFox-Air-162.0.2-win64-portable.zip.sha256 exists
+PASS  FireFox-Air-162.0.2-win64-portable.zip.sha256 has the expected sha256sum format
+PASS  FireFox-Air-162.0.2-win64-portable.zip matches its SHA-256 sidecar
+PASS  portable ZIP is non-empty
+PASS  portable ZIP entries live under the 'FireFox Air/' folder
+PASS  portable ZIP has no unsafe paths
+PASS  portable ZIP contains FireFox Air.exe
+PASS  portable ZIP contains firefox.exe
+PASS  portable ZIP contains xul.dll
+PASS  portable ZIP contains application.ini
+PASS  portable ZIP contains platform.ini
+PASS  portable ZIP contains omni.ja
+PASS  portable ZIP contains browser/omni.ja
+PASS  portable ZIP contains defaults/pref/autoconfig.js
+PASS  portable ZIP contains defaults/pref/channel-prefs.js
+PASS  portable ZIP contains mozilla.cfg
+PASS  portable ZIP contains distribution/policies.json
+PASS  portable ZIP contains distribution/extensions/uBlock0@raymondhill.net.xpi
+PASS  portable ZIP omits onnxruntime.dll
+PASS  portable ZIP omits mozinference.dll
+PASS  portable ZIP omits pingsender.exe
+PASS  portable ZIP omits crashreporter.exe
+PASS  portable ZIP omits crashhelper.exe
+PASS  portable ZIP omits updater.exe
+PASS  portable ZIP omits updater.ini
+PASS  portable ZIP omits update-settings.ini
+PASS  portable ZIP omits maintenanceservice.exe
+PASS  portable ZIP omits maintenanceservice_installer.exe
+PASS  portable ZIP omits default-browser-agent.exe
+PASS  portable ZIP mozilla.cfg matches workspace config/mozilla.cfg
+PASS  portable ZIP defaults/pref/autoconfig.js matches workspace config/autoconfig.js
+PASS  portable ZIP distribution/policies.json matches workspace config/policies.json
+PASS  portable ZIP embeds the pinned signed uBlock Origin 1.78.2 XPI
+PASS  portable ZIP application.ini reports version 162.0.2
+PASS  portable ZIP platform.ini reports version 162.0.2
+PASS  portable ZIP mozilla.cfg has 128 defaultPref and 40 lockPref entries
+PASS  portable ZIP mozilla.cfg includes overridable ion.threshold=75
+PASS  portable ZIP launcher is an x86-64 PE executable/DLL
+PASS  portable ZIP firefox.exe is an x86-64 PE executable/DLL
+PASS  portable ZIP xul.dll is an x86-64 PE executable/DLL
+PASS  portable ZIP launcher embeds profile/flag handling strings
+
+Result: 88 passed, 0 failed

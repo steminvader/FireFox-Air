@@ -1,0 +1,44 @@
+#!/bin/sh
+# FireFox Air AppRun
+# - Resolves the AppImage mount directory without relying on the caller's cwd.
+# - Uses a dedicated profile so FireFox Air does not touch a system Firefox profile.
+# - Honours --profile/-profile/-P and FIREFOX_AIR_PROFILE_DIR overrides.
+set -eu
+
+SELF="$0"
+HERE="$(dirname "$(readlink -f "$SELF")")"
+FIREFOX="$HERE/usr/lib/firefox/firefox"
+
+if [ ! -x "$FIREFOX" ]; then
+    echo "FireFox Air: cannot find executable at $FIREFOX" >&2
+    exit 1
+fi
+
+INFO_ONLY=0
+PROFILE_ARG=0
+for arg in "$@"; do
+    case "$arg" in
+        --version|--full-version|-v|--help|-h)
+            INFO_ONLY=1
+            ;;
+        --profile|--profile=*|-profile|-profile=*|-P|-P*|--ProfileManager|-ProfileManager|--profilemanager)
+            PROFILE_ARG=1
+            ;;
+    esac
+done
+
+# The crash reporter helper and pingsender are pruned from the AppImage.
+export MOZ_CRASHREPORTER_DISABLE=1
+
+if [ "$INFO_ONLY" = 1 ] || [ "$PROFILE_ARG" = 1 ]; then
+    exec "$FIREFOX" "$@"
+fi
+
+if [ -n "${FIREFOX_AIR_PROFILE_DIR:-}" ]; then
+    PROFILE_DIR="$FIREFOX_AIR_PROFILE_DIR"
+else
+    PROFILE_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/firefox-air"
+fi
+
+mkdir -p "$PROFILE_DIR"
+exec "$FIREFOX" --profile "$PROFILE_DIR" "$@"

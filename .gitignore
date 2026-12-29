@@ -1,0 +1,10 @@
+# Local build artifacts; GitHub Actions rebuilds these from source.
+/dist/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# OS metadata
+.DS_Store
+Thumbs.db

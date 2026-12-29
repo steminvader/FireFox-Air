@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>firefox-air.desktop</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MPL-2.0</project_license>
+  <name>FireFox Air</name>
+  <summary>Fast, minimal, AI-free Firefox with uBlock Origin</summary>
+  <description>
+    <p>
+      FireFox Air is an unofficial, debloated repackaging of the official
+      Mozilla Firefox 162.0.2 Linux x86_64 build.
+    </p>
+    <ul>
+      <li>AI and machine-learning features disabled and runtime libraries removed</li>
+      <li>Telemetry, studies, Pocket, sponsored content, recommendations and Firefox Accounts disabled</li>
+      <li>Minimal search-only new tab and cleaned-up address bar</li>
+      <li>uBlock Origin preinstalled, locked and preconfigured with extra filter lists</li>
+      <li>Performance tuning for caches, memory, painting and connections</li>
+      <li>Isolated dedicated profile under ~/.config/firefox-air</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">firefox-air.desktop</launchable>
+  <provides>
+    <binary>firefox-air</binary>
+  </provides>
+  <releases>
+    <release version="162.0.2" date="2026-12-18"/>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

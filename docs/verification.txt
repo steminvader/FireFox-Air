@@ -1,0 +1,99 @@
+
+== Artifact ==
+PASS  SHA-256 matches FireFox-Air-162.0.2-x86_64.AppImage.sha256
+PASS  --version reports Mozilla Firefox 162.0.2
+PASS  AppImage extracts with --appimage-extract
+PASS  AppDir contains AppRun
+PASS  AppDir contains firefox-air.desktop
+PASS  AppDir contains firefox-air.png
+PASS  AppDir contains usr/share/applications/firefox-air.desktop
+PASS  AppDir contains usr/share/metainfo/firefox-air.metainfo.xml
+PASS  AppDir contains usr/lib/firefox/firefox
+PASS  AppDir contains usr/lib/firefox/libxul.so
+PASS  AppDir contains usr/lib/firefox/gfxtest
+PASS  AppDir contains usr/lib/firefox/mozilla.cfg
+PASS  AppDir contains usr/lib/firefox/defaults/pref/autoconfig.js
+PASS  AppDir contains usr/lib/firefox/distribution/policies.json
+PASS  AppDir contains usr/lib/firefox/distribution/extensions/uBlock0@raymondhill.net.xpi
+PASS  AppDir contains 32x32 icon
+PASS  AppDir contains 48x48 icon
+PASS  AppDir contains 64x64 icon
+PASS  AppDir contains 128x128 icon
+PASS  AppDir contains 256x256 icon
+PASS  AppDir contains 512x512 icon
+PASS  AppDir omits usr/lib/firefox/libonnxruntime.so
+PASS  AppDir omits usr/lib/firefox/libmozinference.so
+PASS  AppDir omits usr/lib/firefox/pingsender
+PASS  AppDir omits usr/lib/firefox/crashreporter
+PASS  AppDir omits usr/lib/firefox/crashhelper
+PASS  AppDir omits usr/lib/firefox/updater
+PASS  AppDir omits usr/lib/firefox/updater.ini
+PASS  AppDir omits usr/lib/firefox/update-settings.ini
+PASS  AppDir omits usr/lib/firefox/icons/updater.png
+PASS  embedded usr/lib/firefox/mozilla.cfg matches workspace config
+PASS  embedded usr/lib/firefox/defaults/pref/autoconfig.js matches workspace config
+PASS  embedded usr/lib/firefox/distribution/policies.json matches workspace config
+PASS  embedded uBlock Origin XPI matches pinned 1.78.2 checksum
+
+== Launching AppImage on a fresh profile ==
+PASS  headless Firefox started and Marionette is listening
+PASS  browser uses the profile passed by AppRun
+PASS  fresh profile directory is populated
+
+== Policies and prefs (fresh profile) ==
+PASS  enterprise policy engine is ACTIVE (status=1)
+PASS  all 28 expected policies are active
+PASS  AIControls blocks AI by default
+PASS  DisableTelemetry policy is active
+PASS  ExtensionUpdate is disabled
+PASS  UserMessaging.WhatsNew is disabled
+PASS  FirefoxHome is search-only (no top sites, stories, Pocket, weather or widgets)
+PASS  strict tracking protection is enforced
+PASS  unmanaged extension installs are blocked
+PASS  uBlock Origin is force-installed
+PASS  uBlock Origin managed userSettings are delivered
+PASS  3rdparty policy configures all 16 filter lists
+PASS  all 109 key prefs have the expected values/locks
+
+== uBlock Origin ==
+PASS  uBlock Origin is installed in the browser
+PASS  uBlock Origin 1.78.2 is installed
+PASS  uBlock Origin is active and not disabled
+PASS  uBlock Origin is installed in the profile scope (from distribution XPI)
+PASS  uBlock Origin background page is reachable
+PASS  uBlock Origin finished loading filters (readyToFilter=true)
+PASS  uBlock Origin selected all 16 configured filter lists
+PASS  uBlock Origin applied managed userSettings
+
+== Live ad-blocking test ==
+PASS  local ad-block test page loaded
+PASS  request to googlesyndication ad script was blocked by uBlock Origin
+PASS  uBlock Origin blocked-request counter increased
+
+== Prefs without Marionette automation overrides ==
+PASS  headless Firefox started with remote.prefs.recommended=false
+PASS  automation recommended-prefs overrides are disabled for this check
+PASS  enterprise policies remain active without automation prefs
+
+== Policies and prefs (fresh profile) ==
+PASS  enterprise policy engine is ACTIVE (status=1)
+PASS  all 28 expected policies are active
+PASS  AIControls blocks AI by default
+PASS  DisableTelemetry policy is active
+PASS  ExtensionUpdate is disabled
+PASS  UserMessaging.WhatsNew is disabled
+PASS  FirefoxHome is search-only (no top sites, stories, Pocket, weather or widgets)
+PASS  strict tracking protection is enforced
+PASS  unmanaged extension installs are blocked
+PASS  uBlock Origin is force-installed
+PASS  uBlock Origin managed userSettings are delivered
+PASS  3rdparty policy configures all 16 filter lists
+PASS  all 110 key prefs have the expected values/locks
+
+== AppRun profile handling ==
+PASS  AppImage starts with XDG_CONFIG_HOME and no explicit profile
+PASS  default profile is $XDG_CONFIG_HOME/firefox-air
+PASS  startup config is active in the default isolated profile
+PASS  isolated profile directory was initialized
+
+Result: 81 passed, 0 failed

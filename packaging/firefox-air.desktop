@@ -1,0 +1,15 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=FireFox Air
+GenericName=Web Browser
+Comment=Fast, minimal, AI-free Firefox with uBlock Origin
+Exec=firefox-air %u
+Icon=firefox-air
+Terminal=false
+Categories=Network;WebBrowser;
+Keywords=Internet;WWW;Browser;Web;Explorer;Adblock;Privacy;
+MimeType=text/html;text/xml;application/xhtml+xml;application/xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
+StartupWMClass=firefox
+X-AppImage-Version=162.0.2

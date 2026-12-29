@@ -1,0 +1,106 @@
+FireFox Air performance / memory measurement
+=============================================
+
+Date: 2026-12-28
+Host: Linux x86_64, headless Firefox 162.0.2 AppImage, fresh temporary profile
+
+Method
+------
+- Start the AppImage with `--headless --marionette --no-remote about:blank`.
+- Open 12 tabs on 12 distinct origins (`http://127.0.0.1` .. `http://127.0.0.12`),
+  each serving a tiny local HTML page, then wait 6 seconds for processes to settle.
+- Ask Firefox (`ChromeUtils.requestProcInfo()`) for the full browser process tree.
+- For every returned PID plus the main browser process, read `Rss` and `Pss` from
+  `/proc/<pid>/smaps_rollup` and sum them.
+- Runs used the same test harness, server, tab timing, and host. The original and
+  intermediate builds were measured once each; the current build was measured three
+  times to show run-to-run variation.
+
+Results
+-------
+Original build (Fission IsolateEverything, dom.ipc.processCount=8,
+prealloc=3, 256 MB memory cache, 64 MB image cache, bfcache auto=8):
+  SHA-256: 5def2f081169a52a594113d8329d8dd3ae7c95a3be1ba59acda796f084379039
+  Processes: 22
+    browser 1, webIsolated 12, web 1, preallocated 3, extension 1,
+    privilegedabout 1, utility 1, rdd 1, forkServer 1
+  Sum RSS: 2681 MB
+  Sum PSS:  936 MB
+
+Intermediate tuned build (IsolateHighValue, 4 shared web processes, 1 preallocated,
+64 MB memory cache, 32 MB image cache, bfcache max 4):
+  SHA-256: a78394528f0f9ad22d51a55250d2bb7cf234bcdddc30a27075db9b2cdd87bcfe
+  Processes: 11
+    browser 1, web 4, preallocated 1, extension 1, privilegedabout 1,
+    utility 1, rdd 1, forkServer 1
+  Sum RSS: 1585 MB
+  Sum PSS:  796 MB
+
+Current FireFox Air build (IsolateHighValue, 2 shared web processes, no preallocated
+process, no remote-tab warm-up, 32 MB memory cache, 16 MB image cache, bfcache max 2,
+5-tab / 1-window undo, 300 s session-store interval):
+  SHA-256: 4fa86451a713bbef670f5e0345e3b8bb173930e98b3b87c5bec25116a7e57504 (adds `javascript.options.ion.threshold=75`; process and memory prefs unchanged)
+  Processes: 8 (all three runs)
+    browser 1, web 2, extension 1, privilegedabout 1, utility 1, rdd 1,
+    forkServer 1
+  Run 1: Sum RSS 1241 MB, Sum PSS 715 MB
+  Run 2: Sum RSS 1239 MB, Sum PSS 714 MB
+  Run 3: Sum RSS 1173 MB, Sum PSS 648 MB
+  Median: Sum RSS 1239 MB, Sum PSS 714 MB
+  Startup-to-Marionette-ready: 1.5-2.5 s across runs (not a controlled startup benchmark)
+
+Speedometer 3.1
+---------------
+The only new browser pref is `javascript.options.ion.threshold=75` (default 1500),
+an overridable `defaultPref` that starts optimizing hot JavaScript with Ion sooner.
+It changes no filtering, privacy, security, or web-facing behavior.
+
+Paired screen (6 enabled TodoMVC suites, 5 iterations, warmed selfie profile,
+3 alternating A/B pairs; A = Air baseline, B = Air + `ion.threshold=75`):
+  Scores:        Air baseline [3.43, 4.14, 3.82], median 3.82
+                 Air + ion75  [4.93, 4.79, 4.73], median 4.79
+  Paired A/B:    score ratio [0.696, 0.864, 0.808] (median 0.808; ~24% higher B score)
+                 content-CPU ratio [1.262, 0.974, 1.180] (median 1.180)
+  Content-CPU:   Air baseline [20.21, 15.86, 18.68] s
+                 Air + ion75  [16.01, 16.29, 15.83] s
+The host was noisy (load average ~3-5), so paired ratios and CPU time are more
+reliable than absolute scores. Earlier single-run full-suite calibration of the
+Air selfie profile vs pristine Firefox 162.0.2 was 7.08 vs 7.23 (~2%); the
+ion.threshold win is much larger than that gap.
+
+A quick 12-tab local-origin check on the rebuilt AppImage still resolved exactly
+8 processes; same-host old/new comparisons showed RAM in the same range (small
+JIT-code growth, within host/uBO filter-list-load variation).
+
+Change
+------
+Versus the original build (single run):
+  Processes: 22 -> 8   (-14 processes, -64%)
+  Sum RSS:  2681 MB -> 1239 MB median (-1442 MB, -54%)
+  Sum PSS:   936 MB ->  714 MB median (-222 MB, -24%)
+
+Versus the intermediate tuned build (single run):
+  Processes: 11 -> 8   (-3 processes, -27%)
+  Sum RSS:  1585 MB -> 1239 MB median (-346 MB, -22%; range 1173-1241 MB)
+  Sum PSS:   796 MB ->  714 MB median (-82 MB, -10%; range 648-715 MB)
+
+Caveats
+-------
+- These are single runs for the older builds and three runs for the current build, on
+  tiny local pages. PSS (proportional set size) is the more meaningful figure because
+  it accounts for shared pages once across processes; summed RSS double-counts shared
+  libraries and shared memory.
+- The test mainly exercises the content-process change (fewer per-site processes and
+  no idle preallocated/warm-up process). The smaller memory cache (32 MB), image cache
+  (16 MB), bfcache (2 pages), undo history, and less frequent session writes are
+  upper-bound caps that pay off further during sustained real-world browsing.
+- No GPU/rendering settings were forced; the only JavaScript engine change is the
+  overridable `javascript.options.ion.threshold=75` warm-up threshold. OS sandboxing
+  and uBlock Origin remain enabled.
+- Fission stays enabled. Normal sites share the 2-process pool, while high-value
+  sites (COOP, saved login, or logged-in form) still get their own isolated process.
+  Setting fission.webContentIsolationStrategy=1 and dom.ipc.processCount=8 restores
+  Firefox's default process isolation at a higher memory cost.
+- Disabling content-process prelaunch and remote-tab warm-up trades a small amount of
+  first-tab startup work for fewer idle processes; the browser still preloads the new
+  tab page and keeps the 1 GB disk cache for fast repeat loads.
