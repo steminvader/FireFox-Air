@@ -19,8 +19,8 @@ Current local artifact checksums:
 
 ```text
 4fa86451a713bbef670f5e0345e3b8bb173930e98b3b87c5bec25116a7e57504  FireFox-Air-162.0.2-x86_64.AppImage
-4b75013105af3cee724c28e8249c3921505e55b3539f9344ed7de7cdca04c383  FireFox-Air-162.0.2-win64-setup.exe
-68af5518affb3c317d3fae124a0b389e4df76a1aeb6d0e2a99039c978c2c1761  FireFox-Air-162.0.2-win64-portable.zip
+85c904333695e65e3e47693f604d02786d3a654ba0e301674bc8d3fb8418cb68  FireFox-Air-162.0.2-win64-setup.exe
+caf572e750b6ee0d95543a5472a61487eee5cd32d47260866aff9cfb8dbe58e4  FireFox-Air-162.0.2-win64-portable.zip
 ```
 
 Verify before running. On Linux:

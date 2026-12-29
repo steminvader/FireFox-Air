@@ -5,7 +5,7 @@ Version: 162.0.2
 == Windows installer EXE ==
 PASS  FireFox-Air-162.0.2-win64-setup.exe exists
       size: 103143745 bytes
-      sha256: 4b75013105af3cee724c28e8249c3921505e55b3539f9344ed7de7cdca04c383
+      sha256: 85c904333695e65e3e47693f604d02786d3a654ba0e301674bc8d3fb8418cb68
 PASS  FireFox-Air-162.0.2-win64-setup.exe.sha256 exists
 PASS  FireFox-Air-162.0.2-win64-setup.exe.sha256 has the expected sha256sum format
 PASS  FireFox-Air-162.0.2-win64-setup.exe matches its SHA-256 sidecar
@@ -55,7 +55,7 @@ PASS  embedded uninstaller is a valid NSIS PE executable
 == Portable ZIP ==
 PASS  FireFox-Air-162.0.2-win64-portable.zip exists
       size: 145183803 bytes
-      sha256: 68af5518affb3c317d3fae124a0b389e4df76a1aeb6d0e2a99039c978c2c1761
+      sha256: caf572e750b6ee0d95543a5472a61487eee5cd32d47260866aff9cfb8dbe58e4
 PASS  FireFox-Air-162.0.2-win64-portable.zip.sha256 exists
 PASS  FireFox-Air-162.0.2-win64-portable.zip.sha256 has the expected sha256sum format
 PASS  FireFox-Air-162.0.2-win64-portable.zip matches its SHA-256 sidecar

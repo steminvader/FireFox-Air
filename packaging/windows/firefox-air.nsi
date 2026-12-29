@@ -78,7 +78,7 @@ Section "FireFox Air" SecMain
     FileOpen $0 "$INSTDIR\${INSTALL_MARKER}" w
     FileWrite $0 "${APP_NAME} ${VERSION}$\r$\n"
     FileClose $0
-    File /r "${STAGE_DIR}/*"
+    File /r "${STAGE_DIR}\*"
     WriteUninstaller "$INSTDIR\uninstall.exe"
 
     CreateDirectory "$SMPROGRAMS\${APP_NAME}"
